@@ -263,7 +263,7 @@ LDAP        10.0.1.5        389    DC01             [*] Writing 11 local users t
 Then I used `bloodyAD` to get data for `bloodhound` ingestion.
 
 ```bash
-bloodyAD --host dc01.avenford.hsm -d AVENFORD>.HSM --dc-ip 10.0.1.4 -u m.wallace -p princess1 get bloodhound
+bloodyAD --host dc01.avenford.hsm -d AVENFORD.HSM --dc-ip 10.0.1.4 -u m.wallace -p princess1 get bloodhound
 ```
 
 From the ingestion data we can see `m.wallace` is in a SQL admins group, so I tried to connect to the SQL-PROD01 server, unfortunately we could not authenticate, seemed like his password was invalid. However, earlier on the web page we saw `m.wallace` was an IT admin as well, so I attempted to authenticate with his credentials to IT-WKST which indeed worked.
@@ -594,7 +594,7 @@ The `BACKUP-SQL01` server was running SMB so we can check its shares for possibl
 
 VNC also only takes a password to connect to the VNC server, so it is possible that if we elevate our privileges enough on this server to retrieve the password for later use.
 
-For now however, let us enumerate the SMB shares available on `BACKUP-SQL01.
+For now however, let us enumerate the SMB shares available on `BACKUP-SQL01`.
 
 ```bash
 nxc smb 10.0.1.6 -u svc_sqlbackup -p 'sqlBackup2026!!' --shares
@@ -1002,7 +1002,7 @@ On the Shares of BACKUP-SQL01 we can find that inside the IT directory there is 
 
 Now we can properly authenticate as `p.sheen`. Now would be a good idea to circle back on what the PDF revealed to use. The DC is vulnerable to CVE-2026-27912 aka ResetNightmare.
 
-## ResetNighmare for EXT DA
+## ResetNightmare for EXT DA
 
 However let's first confirm if the DC is still vulnerable to the CVE.
 
