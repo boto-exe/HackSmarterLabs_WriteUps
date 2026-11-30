@@ -16,6 +16,10 @@ tags:
   - Lateral-Movement
   - Tunneling
   - Double-Pivot
+  - Bitlocker
+  - Powershell-History
+  - PassTheHash
+  - PassTheTicket
 summary: A hard difficulty cyber range containing 10 total machines. A Web Linux server (AI-WEB01) and two internal subnets hosting Windows Active Directory environments in a dual forest setup.
 ---
 # Introduction
